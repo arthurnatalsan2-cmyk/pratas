@@ -1,0 +1,24 @@
+{
+  "name": "pratas",
+  "version": "1.0.0",
+  "description": "Painel e vitrine de joias em prata 925",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.2.2",
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "tailwindcss": "^4.2.2"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.59.1"
+  }
+}

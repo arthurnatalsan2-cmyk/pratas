@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prata 925 | Clientes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-slate-50 font-[Poppins]">
+
+    <div class="min-h-screen lg:flex">
+        <aside class="hidden lg:flex w-64 bg-slate-900 text-white p-8 flex-col sticky top-0 h-screen">
+            <div class="mb-12">
+                <h2 class="text-xl font-bold tracking-widest uppercase">Admin<span
+                        class="font-light text-slate-400">925</span></h2>
+            </div>
+
+            <nav class="flex-1 space-y-6">
+                <a href="dashboard.html"
+                    class="flex items-center space-x-3 hover:text-white transition text-sm text-slate-400">
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="admin.html"
+                    class="flex items-center space-x-3 hover:text-white transition text-sm text-slate-400">
+                    <span>Produtos</span>
+                </a>
+
+                <a href="clientes.html" class="flex items-center space-x-3 text-white transition text-sm font-medium">
+                    <span>Clientes</span>
+                </a>
+            </nav>
+
+            <button data-logout-trigger
+                class="flex items-center space-x-3 text-slate-400 hover:text-white transition text-sm">
+                <span>Sair</span>
+            </button>
+        </aside>
+
+        <div class="w-full">
+            <header class="admin-mobile-topbar lg:hidden">
+                <div class="px-4 sm:px-6 py-4 flex items-center justify-between gap-4 text-white">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.24em] text-slate-400">Admin 925</p>
+                        <p class="text-lg font-semibold">Clientes</p>
+                    </div>
+                    <button data-logout-trigger
+                        class="inline-flex items-center justify-center rounded-full border border-slate-700 px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-slate-300">
+                        Sair
+                    </button>
+                </div>
+            </header>
+
+            <main class="w-full p-4 sm:p-6 md:p-8 lg:p-10 pb-28 lg:pb-10">
+            <header class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-10">
+                <div>
+                    <h1 class="text-3xl font-[Playfair_Display] text-slate-900">Gestao de clientes</h1>
+                    <p class="text-slate-500 text-sm">Cadastre e mantenha atualizada sua base de clientes.</p>
+                </div>
+                <button id="novoClienteButton"
+                    class="w-full sm:w-auto bg-slate-900 text-white px-6 py-3 rounded-2xl text-sm font-medium hover:bg-slate-800 transition shadow-lg shadow-slate-200">
+                    + Novo cliente
+                </button>
+            </header>
+
+            <div id="clienteFeedback" class="hidden mb-6 rounded-2xl px-5 py-4 text-sm"></div>
+
+            <div class="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="responsive-table w-full text-left">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-100">
+                                <th class="px-8 py-5 text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Nome</th>
+                                <th class="px-8 py-5 text-[10px] uppercase tracking-widest text-slate-400 font-semibold">E-mail</th>
+                                <th class="px-8 py-5 text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Telefone</th>
+                                <th class="px-8 py-5 text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Cidade</th>
+                                <th class="px-8 py-5 text-[10px] uppercase tracking-widest text-slate-400 font-semibold text-right">Acoes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaClientes">
+                            <tr>
+                                <td colspan="5" class="px-8 py-8 text-center text-slate-400">Carregando clientes...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            </main>
+        </div>
+    </div>
+
+    <nav class="admin-bottom-nav lg:hidden" aria-label="Navegacao do painel">
+        <div class="admin-bottom-nav-grid">
+            <a href="dashboard.html" class="admin-nav-chip">Dashboard</a>
+            <a href="admin.html" class="admin-nav-chip">Produtos</a>
+            <a href="clientes.html" class="admin-nav-chip admin-nav-chip-active">Clientes</a>
+        </div>
+    </nav>
+
+    <div id="clienteModal"
+        class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center z-[100] px-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl p-5 sm:p-8 lg:p-10 max-h-[90vh] overflow-y-auto">
+            <h2 id="clienteModalTitle" class="text-xl sm:text-2xl font-[Playfair_Display] mb-6 text-slate-900">Novo cliente</h2>
+
+            <form id="clienteForm" class="space-y-5">
+                <div>
+                    <label for="clienteNome" class="text-[10px] uppercase tracking-widest text-slate-400 block mb-2">Nome</label>
+                    <input type="text" id="clienteNome" required
+                        class="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-100 focus:border-slate-300 focus:outline-none transition text-sm">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="clienteEmail" class="text-[10px] uppercase tracking-widest text-slate-400 block mb-2">E-mail</label>
+                        <input type="email" id="clienteEmail" required
+                            class="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-100 focus:border-slate-300 focus:outline-none transition text-sm">
+                    </div>
+                    <div>
+                        <label for="clienteTelefone" class="text-[10px] uppercase tracking-widest text-slate-400 block mb-2">Telefone</label>
+                        <input type="text" id="clienteTelefone"
+                            class="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-100 focus:border-slate-300 focus:outline-none transition text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="clienteCidade" class="text-[10px] uppercase tracking-widest text-slate-400 block mb-2">Cidade</label>
+                    <input type="text" id="clienteCidade"
+                        class="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-100 focus:border-slate-300 focus:outline-none transition text-sm">
+                </div>
+
+                <div class="flex flex-col-reverse sm:flex-row gap-3 pt-6">
+                    <button id="cancelarClienteButton" type="button"
+                        class="flex-1 px-6 py-4 rounded-2xl text-sm font-medium text-slate-500 hover:bg-slate-50 transition">Cancelar</button>
+                    <button id="salvarClienteButton" type="submit"
+                        class="flex-1 bg-slate-900 text-white px-6 py-4 rounded-2xl text-sm font-medium hover:bg-slate-800 transition">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        const clienteModal = document.getElementById('clienteModal');
+        const clienteForm = document.getElementById('clienteForm');
+        const listaClientes = document.getElementById('listaClientes');
+        const clienteFeedback = document.getElementById('clienteFeedback');
+        const clienteModalTitle = document.getElementById('clienteModalTitle');
+        const salvarClienteButton = document.getElementById('salvarClienteButton');
+        const clienteNome = document.getElementById('clienteNome');
+        const clienteEmail = document.getElementById('clienteEmail');
+        const clienteTelefone = document.getElementById('clienteTelefone');
+        const clienteCidade = document.getElementById('clienteCidade');
+
+        let editingClientId = null;
+
+        document.querySelectorAll('[data-logout-trigger]').forEach((button) => {
+            button.addEventListener('click', () => {
+                PrataApp.logout();
+            });
+        });
+
+        document.getElementById('novoClienteButton').addEventListener('click', () => {
+            openModal();
+        });
+
+        document.getElementById('cancelarClienteButton').addEventListener('click', () => {
+            closeModal();
+        });
+
+        clienteModal.addEventListener('click', (event) => {
+            if (event.target === clienteModal) {
+                closeModal();
+            }
+        });
+
+        listaClientes.addEventListener('click', (event) => {
+            const button = event.target.closest('button[data-action]');
+            if (!button) {
+                return;
+            }
+
+            const clientId = button.dataset.id;
+            const action = button.dataset.action;
+
+            if (action === 'edit') {
+                editClient(clientId);
+            }
+
+            if (action === 'delete') {
+                deleteClient(clientId);
+            }
+        });
+
+        function showFeedback(message, type) {
+            clienteFeedback.textContent = message;
+            clienteFeedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'bg-rose-50', 'text-rose-700');
+            clienteFeedback.classList.add(type === 'error' ? 'bg-rose-50' : 'bg-emerald-50');
+            clienteFeedback.classList.add(type === 'error' ? 'text-rose-700' : 'text-emerald-700');
+        }
+
+        function clearFeedback() {
+            clienteFeedback.classList.add('hidden');
+            clienteFeedback.textContent = '';
+        }
+
+        function openModal(client) {
+            editingClientId = client ? client.id : null;
+            clienteModalTitle.textContent = client ? 'Editar cliente' : 'Novo cliente';
+            clienteNome.value = client?.nome || '';
+            clienteEmail.value = client?.email || '';
+            clienteTelefone.value = client?.telefone || '';
+            clienteCidade.value = client?.cidade || '';
+            clienteModal.classList.remove('hidden');
+            clienteModal.classList.add('flex');
+        }
+
+        function closeModal() {
+            editingClientId = null;
+            clienteForm.reset();
+            clienteModal.classList.add('hidden');
+            clienteModal.classList.remove('flex');
+        }
+
+        function setSavingState(isSaving) {
+            salvarClienteButton.disabled = isSaving;
+            salvarClienteButton.textContent = isSaving ? 'Salvando...' : 'Salvar';
+        }
+
+        async function loadClients() {
+            if (!(await PrataApp.requireAuth())) {
+                return;
+            }
+
+            try {
+                const { response, data } = await PrataApp.apiFetch('/clientes', {
+                    auth: true
+                });
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Nao foi possivel carregar os clientes.');
+                }
+
+                if (!Array.isArray(data) || data.length === 0) {
+                    listaClientes.innerHTML = '<tr><td colspan="5" class="px-8 py-8 text-center text-slate-400">Nenhum cliente cadastrado.</td></tr>';
+                    return;
+                }
+
+                listaClientes.innerHTML = data.map((client) => `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td data-label="Nome" class="px-8 py-5 font-medium text-slate-800">${PrataApp.escapeHtml(client.nome)}</td>
+                        <td data-label="E-mail" class="px-8 py-5 text-slate-500">${PrataApp.escapeHtml(client.email)}</td>
+                        <td data-label="Telefone" class="px-8 py-5 text-slate-500">${PrataApp.escapeHtml(client.telefone || '-')}</td>
+                        <td data-label="Cidade" class="px-8 py-5 text-slate-500">${PrataApp.escapeHtml(client.cidade || '-')}</td>
+                        <td data-label="Acoes" class="px-8 py-5">
+                            <div class="admin-table-actions">
+                                <button type="button" data-action="edit" data-id="${client.id}"
+                                    class="text-sm text-slate-600 hover:text-slate-900 transition">Editar</button>
+                                <button type="button" data-action="delete" data-id="${client.id}"
+                                    class="text-sm text-rose-500 hover:text-rose-700 transition">Excluir</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error(error);
+                listaClientes.innerHTML = '<tr><td colspan="5" class="px-8 py-8 text-center text-rose-500">Erro ao carregar clientes.</td></tr>';
+            }
+        }
+
+        async function editClient(clientId) {
+            clearFeedback();
+
+            try {
+                const { response, data } = await PrataApp.apiFetch(`/clientes/${clientId}`, {
+                    auth: true
+                });
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Cliente nao encontrado.');
+                }
+
+                openModal(data);
+            } catch (error) {
+                console.error(error);
+                showFeedback(error.message || 'Nao foi possivel carregar o cliente.', 'error');
+            }
+        }
+
+        async function deleteClient(clientId) {
+            clearFeedback();
+
+            if (!window.confirm('Deseja excluir este cliente?')) {
+                return;
+            }
+
+            try {
+                const { response, data } = await PrataApp.apiFetch(`/clientes/${clientId}`, {
+                    method: 'DELETE',
+                    auth: true
+                });
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Nao foi possivel excluir o cliente.');
+                }
+
+                showFeedback('Cliente removido com sucesso.', 'success');
+                await loadClients();
+            } catch (error) {
+                console.error(error);
+                showFeedback(error.message || 'Nao foi possivel excluir o cliente.', 'error');
+            }
+        }
+
+        clienteForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            clearFeedback();
+            setSavingState(true);
+
+            const payload = {
+                nome: clienteNome.value.trim(),
+                email: clienteEmail.value.trim(),
+                telefone: clienteTelefone.value.trim(),
+                cidade: clienteCidade.value.trim()
+            };
+
+            try {
+                const { response, data } = await PrataApp.apiFetch(
+                    editingClientId ? `/clientes/${editingClientId}` : '/clientes',
+                    {
+                        method: editingClientId ? 'PUT' : 'POST',
+                        auth: true,
+                        body: payload
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Nao foi possivel salvar o cliente.');
+                }
+
+                closeModal();
+                showFeedback(editingClientId ? 'Cliente atualizado com sucesso.' : 'Cliente criado com sucesso.', 'success');
+                await loadClients();
+            } catch (error) {
+                console.error(error);
+                showFeedback(error.message || 'Nao foi possivel salvar o cliente.', 'error');
+            } finally {
+                setSavingState(false);
+            }
+        });
+
+        loadClients();
+    </script>
+</body>
+
+</html>

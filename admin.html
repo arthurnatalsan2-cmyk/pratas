@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prata 925 | Painel Administrativo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-slate-50 font-[Poppins]">
+
+    <div class="min-h-screen lg:flex">
+        <aside class="hidden lg:flex w-64 bg-slate-900 text-white p-8 flex-col sticky top-0 h-screen">
+            <div class="mb-12">
+                <h2 class="text-xl font-bold tracking-widest uppercase">Admin<span
+                        class="font-light text-slate-400">925</span></h2>
+            </div>
+
+            <nav class="flex-1 space-y-6">
+                <a href="dashboard.html"
+                    class="flex items-center space-x-3 text-slate-400 hover:text-white transition text-sm">
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin.html" class="flex items-center space-x-3 text-white transition text-sm font-medium">
+                    <span>Produtos</span>
+                </a>
+                <a href="clientes.html"
+                    class="flex items-center space-x-3 text-slate-400 hover:text-white transition text-sm">
+                    <span>Clientes</span>
+                </a>
+            </nav>
+
+            <button data-logout-trigger
+                class="flex items-center space-x-3 text-slate-400 hover:text-rose-400 transition text-sm mt-auto">
+                <span>Sair do sistema</span>
+            </button>
+        </aside>
+
+        <div class="w-full">
+            <header class="admin-mobile-topbar lg:hidden">
+                <div class="px-4 sm:px-6 py-4 flex items-center justify-between gap-4 text-white">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.24em] text-slate-400">Admin 925</p>
+                        <p class="text-lg font-semibold">Produtos</p>
+                    </div>
+                    <button data-logout-trigger
+                        class="inline-flex items-center justify-center rounded-full border border-slate-700 px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-slate-300">
+                        Sair
+                    </button>
+                </div>
+            </header>
+
+            <main class="w-full p-4 sm:p-6 md:p-8 lg:p-10 pb-28 lg:pb-10">
+            <header class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-10">
+                <div>
+                    <h1 class="text-3xl font-[Playfair_Display] text-slate-900">Gestao de joias</h1>
+                    <p class="text-slate-500 text-sm">Adicione, edite ou remova os produtos da sua vitrine.</p>
+                </div>
+                <button id="novaJoiaButton"
+                    class="w-full sm:w-auto bg-slate-900 text-white px-6 py-3 rounded-2xl text-sm font-medium hover:bg-slate-800 transition shadow-lg shadow-slate-200">
+                    + Nova joia
+                </button>
+            </header>
+
+            <div id="produtoFeedback" class="hidden mb-6 rounded-2xl px-5 py-4 text-sm"></div>
+
+            <div class="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="responsive-table w-full text-left">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-100">
+                                <th class="px-8 py-5 text-[10px] uppercase tracking-widest text-slate-400 font-semibold">
+                                    Produto</th>
+                                <th class="px-8 py-5 text-[10px] uppercase tracking-widest text-slate-400 font-semibold">
+                                    Categoria</th>
+                                <th class="px-8 py-5 text-[10px] uppercase tracking-widest text-slate-400 font-semibold">
+                                    Preco</th>
+                                <th
+                                    class="px-8 py-5 text-[10px] uppercase tracking-widest text-slate-400 font-semibold text-right">
+                                    Acoes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaProdutos" class="divide-y divide-slate-50">
+                            <tr>
+                                <td colspan="4" class="px-8 py-8 text-center text-slate-400">Carregando produtos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            </main>
+        </div>
+    </div>
+
+    <nav class="admin-bottom-nav lg:hidden" aria-label="Navegacao do painel">
+        <div class="admin-bottom-nav-grid">
+            <a href="dashboard.html" class="admin-nav-chip">Dashboard</a>
+            <a href="admin.html" class="admin-nav-chip admin-nav-chip-active">Produtos</a>
+            <a href="clientes.html" class="admin-nav-chip">Clientes</a>
+        </div>
+    </nav>
+
+    <div id="produtoModal"
+        class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center z-[100] px-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl p-5 sm:p-8 lg:p-10 max-h-[90vh] overflow-y-auto">
+            <h2 id="modalTitle" class="text-xl sm:text-2xl font-[Playfair_Display] mb-6 text-slate-900">Nova joia</h2>
+
+            <form id="produtoForm" class="space-y-5">
+                <div>
+                    <label for="nome" class="text-[10px] uppercase tracking-widest text-slate-400 block mb-2">Nome da
+                        peca</label>
+                    <input type="text" id="nome" required
+                        class="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-100 focus:border-slate-300 focus:outline-none transition text-sm">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="preco"
+                            class="text-[10px] uppercase tracking-widest text-slate-400 block mb-2">Preco (R$)</label>
+                        <input type="number" step="0.01" min="0.01" id="preco" required
+                            class="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-100 focus:border-slate-300 focus:outline-none transition text-sm">
+                    </div>
+                    <div>
+                        <label for="categoria"
+                            class="text-[10px] uppercase tracking-widest text-slate-400 block mb-2">Categoria</label>
+                        <select id="categoria" required
+                            class="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-100 focus:border-slate-300 focus:outline-none transition text-sm appearance-none">
+                            <option value="Aneis">Aneis</option>
+                            <option value="Colares">Colares</option>
+                            <option value="Brincos">Brincos</option>
+                            <option value="Pulseiras">Pulseiras</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="imagem" class="text-[10px] uppercase tracking-widest text-slate-400 block mb-2">URL ou
+                        imagem base64</label>
+                    <input type="text" id="imagem" placeholder="https://... ou data:image/..."
+                        class="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-100 focus:border-slate-300 focus:outline-none transition text-sm">
+                </div>
+
+                <div class="flex flex-col-reverse sm:flex-row gap-3 pt-6">
+                    <button id="cancelarButton" type="button"
+                        class="flex-1 px-6 py-4 rounded-2xl text-sm font-medium text-slate-500 hover:bg-slate-50 transition">Cancelar</button>
+                    <button id="salvarButton" type="submit"
+                        class="flex-1 bg-slate-900 text-white px-6 py-4 rounded-2xl text-sm font-medium hover:bg-slate-800 transition">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        const produtoModal = document.getElementById('produtoModal');
+        const produtoForm = document.getElementById('produtoForm');
+        const listaProdutos = document.getElementById('listaProdutos');
+        const modalTitle = document.getElementById('modalTitle');
+        const produtoFeedback = document.getElementById('produtoFeedback');
+        const novaJoiaButton = document.getElementById('novaJoiaButton');
+        const cancelarButton = document.getElementById('cancelarButton');
+        const salvarButton = document.getElementById('salvarButton');
+        const nomeInput = document.getElementById('nome');
+        const precoInput = document.getElementById('preco');
+        const categoriaInput = document.getElementById('categoria');
+        const imagemInput = document.getElementById('imagem');
+
+        let editingProductId = null;
+
+        document.querySelectorAll('[data-logout-trigger]').forEach((button) => {
+            button.addEventListener('click', () => {
+                PrataApp.logout();
+            });
+        });
+
+        novaJoiaButton.addEventListener('click', () => {
+            openModal();
+        });
+
+        cancelarButton.addEventListener('click', () => {
+            closeModal();
+        });
+
+        produtoModal.addEventListener('click', (event) => {
+            if (event.target === produtoModal) {
+                closeModal();
+            }
+        });
+
+        listaProdutos.addEventListener('click', (event) => {
+            const button = event.target.closest('button[data-action]');
+            if (!button) {
+                return;
+            }
+
+            const productId = button.dataset.id;
+            const action = button.dataset.action;
+
+            if (action === 'edit') {
+                editProduct(productId);
+            }
+
+            if (action === 'delete') {
+                deleteProduct(productId);
+            }
+        });
+
+        function showFeedback(message, type) {
+            produtoFeedback.textContent = message;
+            produtoFeedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'bg-rose-50', 'text-rose-700');
+            produtoFeedback.classList.add(type === 'error' ? 'bg-rose-50' : 'bg-emerald-50');
+            produtoFeedback.classList.add(type === 'error' ? 'text-rose-700' : 'text-emerald-700');
+        }
+
+        function clearFeedback() {
+            produtoFeedback.classList.add('hidden');
+            produtoFeedback.textContent = '';
+        }
+
+        function openModal(product) {
+            editingProductId = product ? product.id : null;
+            modalTitle.textContent = product ? 'Editar joia' : 'Nova joia';
+            nomeInput.value = product?.nome || '';
+            precoInput.value = product?.preco || '';
+            categoriaInput.value = product?.categoria || 'Aneis';
+            imagemInput.value = product?.imagem || '';
+
+            produtoModal.classList.remove('hidden');
+            produtoModal.classList.add('flex');
+        }
+
+        function closeModal() {
+            produtoForm.reset();
+            editingProductId = null;
+            produtoModal.classList.add('hidden');
+            produtoModal.classList.remove('flex');
+        }
+
+        function setSavingState(isSaving) {
+            salvarButton.disabled = isSaving;
+            salvarButton.textContent = isSaving ? 'Salvando...' : 'Salvar';
+        }
+
+        async function loadProducts() {
+            if (!(await PrataApp.requireAuth())) {
+                return;
+            }
+
+            try {
+                const { response, data } = await PrataApp.apiFetch('/produtos');
+
+                if (!response.ok) {
+                    throw new Error('Nao foi possivel carregar os produtos.');
+                }
+
+                if (!Array.isArray(data) || data.length === 0) {
+                    listaProdutos.innerHTML = '<tr><td colspan="4" class="px-8 py-8 text-center text-slate-400">Nenhum produto cadastrado.</td></tr>';
+                    return;
+                }
+
+                listaProdutos.innerHTML = data.map((product) => `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td data-label="Produto" class="px-8 py-5 font-medium text-slate-800">${PrataApp.escapeHtml(product.nome)}</td>
+                        <td data-label="Categoria" class="px-8 py-5 text-slate-500">${PrataApp.escapeHtml(product.categoria)}</td>
+                        <td data-label="Preco" class="px-8 py-5 text-slate-500">${PrataApp.formatCurrency(product.preco)}</td>
+                        <td data-label="Acoes" class="px-8 py-5">
+                            <div class="admin-table-actions">
+                                <button type="button" data-action="edit" data-id="${product.id}"
+                                    class="text-sm text-slate-600 hover:text-slate-900 transition">Editar</button>
+                                <button type="button" data-action="delete" data-id="${product.id}"
+                                    class="text-sm text-rose-500 hover:text-rose-700 transition">Excluir</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error(error);
+                listaProdutos.innerHTML = '<tr><td colspan="4" class="px-8 py-8 text-center text-rose-500">Erro ao carregar produtos.</td></tr>';
+            }
+        }
+
+        async function editProduct(productId) {
+            clearFeedback();
+
+            try {
+                const { response, data } = await PrataApp.apiFetch(`/produtos/${productId}`, {
+                    auth: true
+                });
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Produto nao encontrado.');
+                }
+
+                openModal(data);
+            } catch (error) {
+                console.error(error);
+                showFeedback(error.message || 'Nao foi possivel carregar o produto.', 'error');
+            }
+        }
+
+        async function deleteProduct(productId) {
+            clearFeedback();
+
+            if (!window.confirm('Deseja excluir este produto?')) {
+                return;
+            }
+
+            try {
+                const { response, data } = await PrataApp.apiFetch(`/produtos/${productId}`, {
+                    method: 'DELETE',
+                    auth: true
+                });
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Nao foi possivel excluir o produto.');
+                }
+
+                showFeedback('Produto removido com sucesso.', 'success');
+                await loadProducts();
+            } catch (error) {
+                console.error(error);
+                showFeedback(error.message || 'Nao foi possivel excluir o produto.', 'error');
+            }
+        }
+
+        produtoForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            clearFeedback();
+            setSavingState(true);
+
+            const payload = {
+                nome: nomeInput.value.trim(),
+                preco: precoInput.value,
+                categoria: categoriaInput.value,
+                imagem: imagemInput.value.trim()
+            };
+
+            try {
+                const { response, data } = await PrataApp.apiFetch(
+                    editingProductId ? `/produtos/${editingProductId}` : '/produtos',
+                    {
+                        method: editingProductId ? 'PUT' : 'POST',
+                        auth: true,
+                        body: payload
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Nao foi possivel salvar o produto.');
+                }
+
+                closeModal();
+                showFeedback(editingProductId ? 'Produto atualizado com sucesso.' : 'Produto criado com sucesso.', 'success');
+                await loadProducts();
+            } catch (error) {
+                console.error(error);
+                showFeedback(error.message || 'Nao foi possivel salvar o produto.', 'error');
+            } finally {
+                setSavingState(false);
+            }
+        });
+
+        loadProducts();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prata de Lei | Elegancia em Prata 925</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="text-slate-900 antialiased">
+
+    <nav
+        class="px-4 sm:px-6 md:px-12 py-4 md:py-5 bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-50">
+        <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div class="flex items-center justify-between gap-4">
+                <div class="text-lg sm:text-xl font-bold tracking-[0.2em] uppercase">
+                    Prata<span class="text-slate-400 font-light">925</span>
+                </div>
+                <a href="login.html"
+                    class="md:hidden inline-flex items-center justify-center border border-slate-200 px-4 py-2 rounded-full text-[11px] font-medium uppercase tracking-[0.18em] text-slate-700 hover:bg-slate-900 hover:text-white transition">
+                    Admin
+                </a>
+            </div>
+
+            <ul
+                class="flex md:hidden gap-2 overflow-x-auto pb-1 text-[11px] uppercase tracking-[0.18em] text-slate-500 mobile-scroll">
+                <li><a href="#" class="admin-nav-pill !bg-slate-900 !text-white !border-slate-900">Inicio</a></li>
+                <li><a href="#colecoes" class="admin-nav-pill">Colecoes</a></li>
+                <li><a href="#produtos" class="admin-nav-pill">Produtos</a></li>
+            </ul>
+
+            <ul class="hidden md:flex space-x-10 font-normal text-[11px] uppercase tracking-[0.2em] text-slate-500">
+            <li><a href="#" class="nav-link text-slate-900">Inicio</a></li>
+            <li><a href="#colecoes" class="nav-link">Colecoes</a></li>
+            <li><a href="#produtos" class="nav-link">Produtos</a></li>
+            <li><a href="login.html"
+                    class="nav-link border border-slate-200 px-4 py-1 rounded-full hover:bg-slate-900 hover:text-white transition">Admin</a>
+            </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="relative min-h-[80vh] md:min-h-[90vh] flex items-center justify-center overflow-hidden silver-gradient">
+        <div class="relative z-10 text-center px-4 sm:px-6 max-w-4xl py-16 sm:py-20">
+            <span class="uppercase tracking-[0.4em] text-[10px] mb-6 block text-slate-400 font-medium">Estetica
+                minimalista</span>
+            <h1 class="text-4xl sm:text-5xl md:text-8xl mb-8 text-slate-900 leading-tight">A pureza da Prata de Lei.</h1>
+            <p class="max-w-2xl mx-auto text-sm sm:text-base text-slate-500 mb-10 font-light leading-relaxed">Descubra uma curadoria de
+                joias em Prata 925 pensada para quem valoriza elegancia, versatilidade e acabamento impecavel.</p>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                <a href="#produtos"
+                    class="w-full md:w-auto bg-slate-900 text-white px-12 py-4 rounded-full text-[11px] font-medium uppercase tracking-[0.2em] hover:bg-slate-800 transition shadow-lg shadow-slate-200">Explorar
+                    loja</a>
+                <a href="#colecoes"
+                    class="w-full md:w-auto border border-slate-200 text-slate-900 px-12 py-4 rounded-full text-[11px] font-medium uppercase tracking-[0.2em] hover:bg-slate-50 transition">Ver
+                    colecoes</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="colecoes" class="py-20 md:py-32 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-12 md:mb-16">
+            <h2 class="text-3xl md:text-5xl mb-4">Colecoes em destaque</h2>
+            <div class="divider-line mx-auto"></div>
+            <p class="text-slate-400 font-light text-sm mt-6">Escolha uma categoria para filtrar a vitrine em tempo real.</p>
+        </div>
+        <div id="category-list" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
+            <div class="category-card bg-slate-50">
+                <div class="text-center z-10">
+                    <h3 class="category-title">Carregando</h3>
+                    <span class="category-subtitle">aguarde</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="produtos" class="py-20 md:py-32 bg-slate-50/50 px-4 sm:px-6 border-y border-slate-100">
+        <div class="max-w-7xl mx-auto">
+            <div
+                class="flex flex-col md:flex-row justify-between items-center md:items-end mb-12 md:mb-20 space-y-6 md:space-y-0 gap-6">
+                <div class="text-center md:text-left">
+                    <h2 class="text-4xl mb-3">Vitrine online</h2>
+                    <p class="text-slate-400 font-light text-sm">Produtos atualizados automaticamente a partir do painel.</p>
+                </div>
+                <span id="produtoFiltroAtual"
+                    class="inline-flex w-full sm:w-auto justify-center items-center px-4 py-2 rounded-full bg-white border border-slate-200 text-[11px] uppercase tracking-[0.2em] text-slate-500">Todas
+                    as categorias</span>
+            </div>
+
+            <div id="vitrine-produtos" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 md:gap-10">
+                <div class="col-span-full text-center text-slate-400 py-8">Carregando vitrine...</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white border-t border-slate-100 py-20 md:py-24 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-slate-300 text-[10px] uppercase tracking-[0.1em]">&copy; 2026 Prata 925. Todos os direitos
+                reservados.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        const categoryList = document.getElementById('category-list');
+        const productGrid = document.getElementById('vitrine-produtos');
+        const productFilter = document.getElementById('produtoFiltroAtual');
+
+        let allProducts = [];
+        let currentCategory = 'Todas';
+
+        function renderCategories() {
+            const counts = new Map();
+
+            allProducts.forEach((product) => {
+                const category = product.categoria || 'Geral';
+                counts.set(category, (counts.get(category) || 0) + 1);
+            });
+
+            const categories = [
+                { label: 'Todas', count: allProducts.length, tone: 'bg-slate-50' },
+                ...Array.from(counts.entries()).map(([label, count], index) => ({
+                    label,
+                    count,
+                    tone: ['bg-slate-100', 'bg-slate-200', 'bg-slate-50'][index % 3]
+                }))
+            ];
+
+            categoryList.innerHTML = categories.map((category) => `
+                <button
+                    type="button"
+                    data-category="${PrataApp.escapeHtml(category.label)}"
+                    class="category-card ${category.tone} text-left p-6 md:p-8 border ${currentCategory === category.label ? 'border-slate-400' : 'border-transparent'}">
+                    <div class="text-center z-10 w-full">
+                        <h3 class="category-title">${PrataApp.escapeHtml(category.label)}</h3>
+                        <span class="category-subtitle">${category.count} item(ns)</span>
+                    </div>
+                </button>
+            `).join('');
+
+            categoryList.querySelectorAll('[data-category]').forEach((button) => {
+                button.addEventListener('click', () => {
+                    currentCategory = button.dataset.category;
+                    renderCategories();
+                    renderProducts();
+                });
+            });
+        }
+
+        function renderProducts() {
+            const visibleProducts = currentCategory === 'Todas'
+                ? allProducts
+                : allProducts.filter((product) => (product.categoria || 'Geral') === currentCategory);
+
+            productFilter.textContent = currentCategory === 'Todas'
+                ? 'Todas as categorias'
+                : currentCategory;
+
+            if (visibleProducts.length === 0) {
+                productGrid.innerHTML = '<p class="col-span-full text-center text-slate-500 py-10">Nenhum produto encontrado para este filtro.</p>';
+                return;
+            }
+
+            productGrid.innerHTML = visibleProducts.map((product) => `
+                <article class="product-card group">
+                    <div class="product-image-container aspect-square bg-white mb-6 rounded-3xl flex items-center justify-center overflow-hidden border border-slate-100">
+                        <img
+                            src="${PrataApp.resolveImageSource(product.imagem)}"
+                            loading="lazy"
+                            class="group-hover:scale-110 transition duration-700 h-full w-full object-cover"
+                            alt="${PrataApp.escapeHtml(product.nome)}"
+                            onerror="this.onerror=null;this.src='https://via.placeholder.com/400?text=Joia+Indisponivel';">
+                    </div>
+                    <div class="text-center">
+                        <h3 class="font-normal text-lg mb-1">${PrataApp.escapeHtml(product.nome)}</h3>
+                        <p class="product-meta">${PrataApp.escapeHtml(product.categoria || 'Geral')}</p>
+                        <span class="product-price">${PrataApp.formatCurrency(product.preco)}</span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        async function carregarVitrine() {
+            try {
+                const { response, data } = await PrataApp.apiFetch('/produtos');
+
+                if (!response.ok) {
+                    throw new Error('Falha ao carregar produtos.');
+                }
+
+                allProducts = Array.isArray(data) ? data : [];
+
+                renderCategories();
+                renderProducts();
+            } catch (error) {
+                console.error(error);
+                categoryList.innerHTML = '<div class="col-span-full text-center text-slate-500 py-10">Nao foi possivel carregar as categorias.</div>';
+                productGrid.innerHTML = '<p class="col-span-full text-center text-slate-500 py-10">Erro ao conectar com a vitrine.</p>';
+            }
+        }
+
+        carregarVitrine();
+    </script>
+</body>
+
+</html>

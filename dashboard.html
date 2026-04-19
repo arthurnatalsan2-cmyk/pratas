@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Dashboard Prata 925</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-dashboard min-h-screen">
+
+    <div class="min-h-screen lg:flex">
+        <aside class="hidden lg:flex w-64 bg-slate-900 text-white p-8 flex-col sticky top-0 h-screen">
+            <div class="mb-12">
+                <h2 class="text-xl font-bold tracking-widest uppercase">Admin<span
+                        class="font-light text-slate-400">925</span></h2>
+            </div>
+
+            <nav class="flex-1 space-y-6">
+                <a href="dashboard.html" class="flex items-center space-x-3 text-white text-sm font-medium">
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin.html"
+                    class="flex items-center space-x-3 text-slate-400 hover:text-white transition text-sm">
+                    <span>Produtos</span>
+                </a>
+                <a href="clientes.html"
+                    class="flex items-center space-x-3 text-slate-400 hover:text-white transition text-sm">
+                    <span>Clientes</span>
+                </a>
+            </nav>
+
+            <button data-logout-trigger
+                class="flex items-center space-x-3 text-slate-500 hover:text-red-400 transition text-sm mt-auto border-t border-slate-800 pt-6">
+                <span>Sair</span>
+            </button>
+        </aside>
+
+        <div class="w-full">
+            <header class="admin-mobile-topbar lg:hidden">
+                <div class="px-4 sm:px-6 py-4 flex items-center justify-between gap-4 text-white">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.24em] text-slate-400">Admin 925</p>
+                        <p class="text-lg font-semibold">Dashboard</p>
+                    </div>
+                    <button data-logout-trigger
+                        class="inline-flex items-center justify-center rounded-full border border-slate-700 px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-slate-300">
+                        Sair
+                    </button>
+                </div>
+            </header>
+
+            <main class="w-full p-4 sm:p-6 md:p-8 lg:p-12 pb-28 lg:pb-12">
+            <header class="mb-12">
+                <span class="text-[10px] uppercase tracking-[0.3em] text-slate-400 font-semibold">Resumo</span>
+                <h1 class="text-3xl sm:text-4xl text-slate-800 mt-2">Visao do negocio</h1>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+                <div class="stat-card">
+                    <div class="stat-icon icon-slate"></div>
+                    <span class="stat-label">Estoque total</span>
+                    <h3 id="totalProdutos" class="stat-value">...</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-blue"></div>
+                    <span class="stat-label">Categorias ativas</span>
+                    <h3 id="totalCategorias" class="stat-value">...</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-green"></div>
+                    <span class="stat-label">Clientes cadastrados</span>
+                    <h3 id="totalClientes" class="stat-value">...</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-slate"></div>
+                    <span class="stat-label">Sistema</span>
+                    <h3 id="statusSistema" class="stat-value text-slate-500">Verificando</h3>
+                </div>
+            </div>
+
+            <section class="mt-10 md:mt-12 bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
+                <div class="px-4 sm:px-6 lg:px-8 py-5 sm:py-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl text-slate-900">Ultimos produtos</h2>
+                        <p class="text-sm text-slate-400">Resumo rapido das ultimas atualizacoes da vitrine.</p>
+                    </div>
+                    <a href="admin.html"
+                        class="text-[11px] uppercase tracking-[0.2em] text-slate-500 hover:text-slate-900 transition">Abrir
+                        painel</a>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="responsive-table w-full text-left">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-100">
+                                <th class="px-8 py-4 text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Produto</th>
+                                <th class="px-8 py-4 text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Categoria</th>
+                                <th class="px-8 py-4 text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Preco</th>
+                                <th class="px-8 py-4 text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Atualizacao</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ultimosProdutos">
+                            <tr>
+                                <td colspan="4" class="px-8 py-8 text-center text-slate-400">Carregando dashboard...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            </main>
+        </div>
+    </div>
+
+    <nav class="admin-bottom-nav lg:hidden" aria-label="Navegacao do painel">
+        <div class="admin-bottom-nav-grid">
+            <a href="dashboard.html" class="admin-nav-chip admin-nav-chip-active">Dashboard</a>
+            <a href="admin.html" class="admin-nav-chip">Produtos</a>
+            <a href="clientes.html" class="admin-nav-chip">Clientes</a>
+        </div>
+    </nav>
+
+    <script src="app.js"></script>
+    <script>
+        document.querySelectorAll('[data-logout-trigger]').forEach((button) => {
+            button.addEventListener('click', () => {
+                PrataApp.logout();
+            });
+        });
+
+        function formatDate(value) {
+            if (!value) {
+                return '-';
+            }
+
+            return new Intl.DateTimeFormat('pt-BR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+            }).format(new Date(value));
+        }
+
+        async function carregarDashboard() {
+            if (!(await PrataApp.requireAuth())) {
+                return;
+            }
+
+            const totalProdutos = document.getElementById('totalProdutos');
+            const totalCategorias = document.getElementById('totalCategorias');
+            const totalClientes = document.getElementById('totalClientes');
+            const statusSistema = document.getElementById('statusSistema');
+            const ultimosProdutos = document.getElementById('ultimosProdutos');
+
+            try {
+                const { response, data } = await PrataApp.apiFetch('/dashboard', {
+                    auth: true
+                });
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Falha ao carregar o dashboard.');
+                }
+
+                totalProdutos.textContent = data.totalProdutos;
+                totalCategorias.textContent = data.totalCategorias;
+                totalClientes.textContent = data.totalClientes;
+                statusSistema.textContent = 'Online';
+                statusSistema.classList.remove('text-slate-500', 'text-red-500');
+                statusSistema.classList.add('text-green-500');
+
+                if (!Array.isArray(data.ultimosProdutos) || data.ultimosProdutos.length === 0) {
+                    ultimosProdutos.innerHTML = '<tr><td colspan="4" class="px-8 py-8 text-center text-slate-400">Nenhum produto cadastrado.</td></tr>';
+                    return;
+                }
+
+                ultimosProdutos.innerHTML = data.ultimosProdutos.map((product) => `
+                    <tr class="border-b border-slate-50">
+                        <td data-label="Produto" class="px-8 py-4 text-slate-800">${PrataApp.escapeHtml(product.nome)}</td>
+                        <td data-label="Categoria" class="px-8 py-4 text-slate-500">${PrataApp.escapeHtml(product.categoria)}</td>
+                        <td data-label="Preco" class="px-8 py-4 text-slate-500">${PrataApp.formatCurrency(product.preco)}</td>
+                        <td data-label="Atualizacao" class="px-8 py-4 text-slate-500">${formatDate(product.dataAtualizacao || product.dataCriacao)}</td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error(error);
+                totalProdutos.textContent = '0';
+                totalCategorias.textContent = '0';
+                totalClientes.textContent = '0';
+                statusSistema.textContent = 'Offline';
+                statusSistema.classList.remove('text-green-500');
+                statusSistema.classList.add('text-red-500');
+                ultimosProdutos.innerHTML = '<tr><td colspan="4" class="px-8 py-8 text-center text-rose-500">Nao foi possivel carregar os dados do painel.</td></tr>';
+            }
+        }
+
+        carregarDashboard();
+    </script>
+</body>
+
+</html>
